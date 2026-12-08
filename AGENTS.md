@@ -27,6 +27,10 @@ Mobile-first. Pas de JavaScript, pas de police web, pas de framework : le CSS (`
 ## Workflow
 Éditer `src/` (jamais `dist/`), lancer `node build.mjs`, **corriger tous les avertissements**, committer sur `main` (déploiement automatique). `site.config.json` contient les coordonnées : ne pas les dupliquer en dur. Utiliser `{{base}}` devant chaque lien/asset interne.
 
+## TODO.md — canal de communication avec la cliente
+La cliente écrit ses demandes directement dans `TODO.md` (racine du dépôt). **Ce fichier ne doit jamais être supprimé**, même vide : c’est son canal de communication.
+Quand un point est traité, supprimer **uniquement les lignes concernées** (après vérification avec `node build.mjs`), sans toucher au reste du fichier ni aux demandes en cours. Ne jamais réécrire ni reformuler les demandes de la cliente.
+
 ## Backlog de questions à traiter (une page chacune)
 1. Combien de séances d’EMDR faut-il pour un traumatisme ?
 2. L’EMDR fonctionne-t-elle pour une phobie ?
