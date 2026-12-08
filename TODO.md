@@ -6,3 +6,4 @@ enlever au dessus de tous les articles la signature "Par Isabelle Cuchet, psycho
 
 ne pas mettre le lien "Prendre rendez-vous avec une psychologue à La Ciotat" à la fin des articles, mais juste les liens vers les autres articles
 
+retirer le bloc "Vous vous reconnaissez dans cette question ? Je vous reçois à La Ciotat.Prendre rendez-vous Découvrir mon cabinet" à la fin des articles
