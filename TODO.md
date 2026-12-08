@@ -5,3 +5,4 @@ adresse sur google map : https://www.google.com/maps/place/Isabelle+Cuchet+psych
 enlever au dessus de tous les articles la signature "Par Isabelle Cuchet, psychologue à La Ciotat · 2026-12-04" 
 
 ne pas mettre le lien "Prendre rendez-vous avec une psychologue à La Ciotat" à la fin des articles, mais juste les liens vers les autres articles
+
