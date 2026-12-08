@@ -15,6 +15,9 @@ Stratégie : une page d’accueil/hub (le site principal) + **une vingtaine d’
 8. Données structurées : JSON-LD générées par `build.mjs` (ProfessionalService, Article, BreadcrumbList). Si un article contient une vraie FAQ, ajouter FAQPage.
 9. Chaque modification de fond d’un article : renseigner `updated:` (devient `dateModified` et `lastmod`).
 
+## Typographie française (automatique)
+`build.mjs` insère des **espaces insécables** (U+00A0) avant `? ! ; : »` et après `«`, ainsi que devant `%` et `€`, dans les contenus, les `title`, `description`, `alt` et le gabarit. Écrire normalement avec une espace simple : ne pas saisir `&nbsp;` à la main. Les titres utilisent aussi `text-wrap: balance` (CSS) pour éviter les mots orphelins.
+
 ## Règles de déontologie / santé (psychologue)
 Pas de promesse de guérison ni de résultat garanti ; pas de diagnostic ; ne pas affirmer ce qui n’est pas dans le contenu fourni par la cliente (EMDR : OMS 2013, HAS 2007, Inserm). Toujours rappeler que chaque situation est singulière et inviter à consulter. Faire relire les nouveaux articles par la cliente avant publication.
 

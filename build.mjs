@@ -3,7 +3,13 @@ import { readdirSync, readFileSync, writeFileSync, mkdirSync, cpSync, rmSync } f
 import { join } from 'node:path';
 
 const cfg = JSON.parse(readFileSync('site.config.json', 'utf8'));
-const tpl = readFileSync('src/template.html', 'utf8');
+// Typographie française : espaces insécables (U+00A0) avant ? ! ; : » et %
+// (et après «) pour qu'une ponctuation ne se retrouve jamais seule en début de ligne.
+const typo = s => String(s)
+  .replace(/\s+([?!;:»])/g, '\u00A0$1')
+  .replace(/«\s+/g, '«\u00A0')
+  .replace(/(\d)\s+([%€])/g, '$1\u00A0$2');
+const tpl = typo(readFileSync('src/template.html', 'utf8'));
 const css = readFileSync('src/styles.css', 'utf8');
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const warn = m => console.warn('⚠️  ' + m);
@@ -13,10 +19,11 @@ const vars = { base: cfg.basePath, doctolib: cfg.doctolib, phone: cfg.phone, ema
 
 function load(dir, type) {
   return readdirSync(dir).filter(f => f.endsWith('.html')).map(f => {
-    const m = readFileSync(join(dir, f), 'utf8').match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+    const m = readFileSync(join(dir, f), 'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
     if (!m) throw new Error(`${dir}/${f} : front matter manquant`);
-    const p = { type, body: m[2] };
+    const p = { type, body: typo(m[2]) };
     m[1].split('\n').forEach(l => { const i = l.indexOf(':'); if (i > 0) p[l.slice(0, i).trim()] = l.slice(i + 1).trim(); });
+    for (const k of ['title', 'description', 'alt', 'nav']) if (p[k]) p[k] = typo(p[k]);
     p.slug ??= ''; p.related = (p.related || '').split(',').map(s => s.trim()).filter(Boolean);
     return p;
   });
@@ -34,6 +41,8 @@ for (const p of all) {
   if (t > 65) warn(`${p.slug || 'accueil'} : title de ${t} car. (idéal ≤ 60)`);
   if (!p.description || p.description.length < 80 || p.description.length > 160)
     warn(`${p.slug || 'accueil'} : meta description de ${(p.description || '').length} car. (visé 110–160)`);
+  if (/\s/.test(p.slug)) warn(`${p.slug} : le slug ne doit pas contenir d’espace`);
+  if (/[A-Z]/.test(p.slug)) warn(`${p.slug} : le slug doit être en minuscules`);
   p.related.forEach(r => { if (!bySlug[r]) warn(`${p.slug} : related inconnu « ${r} »`); else inbound[r] = (inbound[r] || 0) + 1; });
   if (p.type === 'article' && p.related.length < 2) warn(`${p.slug} : moins de 2 liens « related »`);
 }
@@ -71,7 +80,7 @@ function render(p) {
 ${rel ? `<aside class="more"><h2>Pour aller plus loin</h2><ul>${rel}</ul></aside>` : ''}
 <aside class="cta-box"><p>Vous vous reconnaissez dans cette question ? Je vous reçois à ${cfg.city}.</p><p><a class="btn" href="{{doctolib}}" rel="noopener">Prendre rendez-vous</a> <a class="btn ghost" href="{{base}}/">Découvrir mon cabinet</a></p></aside></article>`;
   }
-  const out = sub(tpl, { css, nav, content: body, title: esc(p.title), description: esc(p.description), canonical: url,
+  const out = sub(tpl, { css, nav, content: typo(body), title: esc(p.title), description: esc(p.description), canonical: url,
     ogimage: `${cfg.baseUrl}/assets/img/${p.image ? p.image + '-1200' : 'og-image'}.${p.image ? 'webp' : 'jpg'}`,
     ogtype: p.type === 'article' ? 'article' : 'website', jsonld: jsonld(p, url), adeli: cfg.adeli, siret: cfg.siret, name: cfg.name, robots: p.noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large' });
   return sub(out, vars);
