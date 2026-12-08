@@ -29,5 +29,5 @@ table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{text-align:left;pa
 .pubs{font-size:.95rem}.pubs li{margin-bottom:.6rem}
 .foot{background:var(--mist);margin-top:3rem;padding:1.2rem 0;font-size:.95rem;text-align:center}.foot p{margin:.2rem 0}.foot i{margin:0 .4rem;font-style:normal}
 @media(max-width:760px){body{font-size:1.0625rem}.hero-banner{object-position:42% center}.split{grid-template-columns:1fr}.split img{max-width:260px}.brand span{display:none}nav{gap:.1rem 1rem}.btn{display:block;text-align:center;margin:.5rem 0}}
-@media(min-width:761px){.hero-in{padding-right:clamp(4rem,14vw,16rem)}}
+@media(min-width:761px){.hero-in{padding-right:clamp(6rem,22vw,26rem)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
