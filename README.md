@@ -1,6 +1,6 @@
 # Site d’Isabelle Cuchet – psychologue à La Ciotat
 
-Site statique (HTML/CSS, **zéro JavaScript côté visiteur**, zéro dépendance) généré par `build.mjs`.
+Site statique : https://isabelle-cuchet.github.io/
 Objectif : **référencement Google local et longue traîne** autour de l’EMDR. Lire `AGENTS.md` avant toute modification.
 
 ## Utilisation
