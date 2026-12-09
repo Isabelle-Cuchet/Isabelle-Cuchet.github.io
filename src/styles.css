@@ -1,6 +1,7 @@
 :root{--bg:#FDFAF5;--cream:#F6EBDD;--ink:#2B3A45;--slate:#3F5566;--bronze:#8A5F36;--link:#7A4E27;--line:#C9A27A;--mist:#E1E8E8;--r:14px}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:1.0625rem/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{flex:1 0 auto}
 h1,h2,h3,.brand b{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;color:var(--slate);font-weight:500;line-height:1.2;text-wrap:balance}
 h1{font-size:clamp(1.9rem,5.5vw,2.9rem);margin:0 0 .6em}h2{font-size:clamp(1.4rem,3.8vw,1.9rem);margin:2em 0 .5em}h3{font-size:1.2rem;margin:1.6em 0 .4em}
 p,ul,ol{margin:0 0 1.1em}a{color:inherit;font-weight:600;text-decoration:none;text-underline-offset:.2em}a:hover{text-decoration:underline;text-decoration-thickness:1px}
