@@ -15,6 +15,15 @@ Stratégie : une page d’accueil/hub (le site principal) + **une vingtaine d’
 8. Données structurées : JSON-LD générées par `build.mjs` (ProfessionalService, Article, BreadcrumbList). Si un article contient une vraie FAQ, ajouter FAQPage.
 9. Chaque modification de fond d’un article : renseigner `updated:` (devient `dateModified` et `lastmod`).
 
+## Habillage des articles (demandes de la cliente, à ne pas réintroduire)
+- **Aucune ligne de signature ni de date** au-dessus du contenu d’un article (pas de « Par Isabelle Cuchet, psychologue à La Ciotat · 2026-12-04 »).
+- **Aucun bloc d’appel à l’action en fin d’article** : pas de « Vous vous reconnaissez dans cette question ? Je vous reçois à La Ciotat », pas de boutons « Prendre rendez-vous » / « Découvrir mon cabinet ».
+- **Aucun lien « Prendre rendez-vous avec une psychologue à La Ciotat »** en fin d’article. La fin d’un article ne contient que des **liens vers d’autres articles / questions** (bloc « Pour aller plus loin »).
+- Les liens vers les pages hub (`therapie-emdr`, `prendre-rendez-vous`) restent dans le **corps du texte**, en ancre naturelle, et ne sont pas répétés en encart final.
+
+## Coordonnées du cabinet (source unique : site.config.json)
+L’adresse postale, le code postal et le lien Google Maps sont fournis par la cliente et stockés dans `site.config.json` (`address`, `postalCode`, `mapsUrl`) : ne jamais les recopier en dur. Ils doivent alimenter le JSON-LD `PostalAddress` (`streetAddress`, `postalCode`, `addressLocality`, `addressCountry`) et la page `prendre-rendez-vous` (adresse + plan d’accès), très importants pour le SEO local. Le lien `doctolib` doit pointer vers le cabinet de **La Ciotat**.
+
 ## Typographie française (automatique)
 `build.mjs` insère des **espaces insécables** (U+00A0) avant `? ! ; : »` et après `«`, ainsi que devant `%` et `€`, dans les contenus, les `title`, `description`, `alt` et le gabarit. Écrire normalement avec une espace simple : ne pas saisir `&nbsp;` à la main. Les titres utilisent aussi `text-wrap: balance` (CSS) pour éviter les mots orphelins.
 
@@ -30,6 +39,7 @@ Mobile-first. Pas de JavaScript, pas de police web, pas de framework : le CSS (`
 ## TODO.md — canal de communication avec la cliente
 La cliente écrit ses demandes directement dans `TODO.md` (racine du dépôt). **Ce fichier ne doit jamais être supprimé**, même vide : c’est son canal de communication.
 Quand un point est traité, supprimer **uniquement les lignes concernées** (après vérification avec `node build.mjs`), sans toucher au reste du fichier ni aux demandes en cours. Ne jamais réécrire ni reformuler les demandes de la cliente.
+Les demandes **hors code** (Google Search Console, Bing Webmaster Tools, HTTPS, Google Business Profile, lien Doctolib, avis…) restent suivies dans `TODO.md` : elles ne se règlent pas dans le dépôt, ne pas les supprimer avant que la cliente confirme.
 
 ## Backlog de questions à traiter (une page chacune)
 1. Combien de séances d’EMDR faut-il pour un traumatisme ?
