@@ -3,7 +3,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 h1,h2,h3,.brand b{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;color:var(--slate);font-weight:500;line-height:1.2;text-wrap:balance}
 h1{font-size:clamp(1.9rem,5.5vw,2.9rem);margin:0 0 .6em}h2{font-size:clamp(1.4rem,3.8vw,1.9rem);margin:2em 0 .5em}h3{font-size:1.2rem;margin:1.6em 0 .4em}
-p,ul,ol{margin:0 0 1.1em}a{color:var(--link);font-weight:600;text-decoration:none;text-underline-offset:.2em}a:hover{text-decoration:underline;text-decoration-thickness:1px}
+p,ul,ol{margin:0 0 1.1em}a{color:inherit;font-weight:600;text-decoration:none;text-underline-offset:.2em}a:hover{text-decoration:underline;text-decoration-thickness:1px}
 :focus-visible{outline:3px solid var(--bronze);outline-offset:3px}img{max-width:100%;height:auto;display:block}
 .wrap{max-width:68rem;margin:0 auto;padding:0 1.25rem}.prose{max-width:46rem;padding-top:1.5rem;padding-bottom:3rem}
 .skip{position:absolute;left:-99px}.skip:focus{left:1rem;top:1rem;background:#fff;padding:.5rem;z-index:9}
