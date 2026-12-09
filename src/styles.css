@@ -23,8 +23,8 @@ figure{margin:1.5rem 0}figure img{border-radius:var(--r)}
 .cards{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));gap:1rem}
 .cards a{display:block;height:100%;padding:1.1rem;border:1px solid var(--line);border-radius:var(--r);text-decoration:none;background:#fff;text-wrap:pretty}
 .cards a:hover{background:var(--cream)}.cards span{display:block;font-size:.95rem;margin-top:.4rem;color:var(--ink)}
-.more,.cta-box{border-left:3px solid var(--line);padding:.2rem 0 .2rem 1.2rem;margin-top:2.5rem}.cta-box{background:var(--cream);border:0;border-radius:var(--r);padding:1.2rem 1.4rem}
-.meta,.crumbs{font-size:.92rem;color:#51606b}.crumbs{margin:0 0 1rem}
+.more{border-left:3px solid var(--line);padding:.2rem 0 .2rem 1.2rem;margin-top:2.5rem}
+.crumbs{font-size:.92rem;color:#51606b;margin:0 0 1rem}
 table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{text-align:left;padding:.8rem;border-bottom:1px solid var(--line)}
 .pubs{font-size:.95rem}.pubs li{margin-bottom:.6rem}
 .foot{background:var(--mist);margin-top:3rem;padding:1.2rem 0;font-size:.95rem;text-align:center}.foot p{margin:.2rem 0}.foot i{margin:0 .4rem;font-style:normal}

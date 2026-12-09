@@ -15,7 +15,8 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replac
 const warn = m => console.warn('⚠️  ' + m);
 const sub = (s, o) => s.replace(/\{\{(\w+)\}\}/g, (_, k) => (k in o ? o[k] : `{{${k}}}`));
 const vars = { base: cfg.basePath, doctolib: cfg.doctolib, phone: cfg.phone, email: cfg.email,
-  phoneHref: cfg.phone.replace(/\s/g, ''), baseUrl: cfg.baseUrl, city: cfg.city };
+  phoneHref: cfg.phone.replace(/\s/g, ''), baseUrl: cfg.baseUrl, city: cfg.city,
+  address: cfg.address, postalCode: cfg.postalCode, mapsUrl: cfg.mapsUrl };
 
 function load(dir, type) {
   return readdirSync(dir).filter(f => f.endsWith('.html')).map(f => {
@@ -58,7 +59,9 @@ function jsonld(p, url) {
   const g = [];
   if (p.slug === '') g.push({ '@context': 'https://schema.org', '@type': 'ProfessionalService', name: cfg.name + ', psychologue',
     description: p.description, url: url, telephone: '+33' + cfg.phone.replace(/\s/g, '').slice(1), email: cfg.email,
-    image: cfg.baseUrl + '/assets/img/og-image.jpg', areaServed: cfg.city, address: { '@type': 'PostalAddress', addressLocality: cfg.city, addressCountry: 'FR' }, founder: person });
+    image: cfg.baseUrl + '/assets/img/og-image.jpg', areaServed: cfg.city,
+    address: { '@type': 'PostalAddress', streetAddress: cfg.address, postalCode: cfg.postalCode, addressLocality: cfg.city, addressCountry: 'FR' },
+    hasMap: cfg.mapsUrl, founder: person });
   if (p.type === 'article') {
     g.push({ '@context': 'https://schema.org', '@type': 'Article', headline: p.title, description: p.description, author: person,
       datePublished: p.date, dateModified: p.updated || p.date, mainEntityOfPage: url,
@@ -74,11 +77,10 @@ function render(p) {
   let body = p.body.replace(/<!--ARTICLES(?::(\d+))?-->/g, (_, n) => list(n && +n));
   if (p.type === 'article') {
     const img = p.image ? `<figure><picture><source type="image/webp" srcset="{{base}}/assets/img/${p.image}-640.webp 640w, {{base}}/assets/img/${p.image}-1200.webp 1200w" sizes="(min-width:800px) 760px, 100vw"><img src="{{base}}/assets/img/${p.image}-1200.webp" width="1200" height="${p.imageH || 600}" alt="${esc(p.alt || '')}" fetchpriority="high"></picture></figure>` : '';
-    const rel = p.related.filter(r => bySlug[r]).map(r => `<li><a href="${href(bySlug[r])}">${esc(bySlug[r].title)}</a></li>`).join('');
+    const rel = p.related.filter(r => bySlug[r] && bySlug[r].type === 'article').map(r => `<li><a href="${href(bySlug[r])}">${esc(bySlug[r].title)}</a></li>`).join('');
     body = `<article class="wrap prose"><nav class="crumbs" aria-label="Fil d’Ariane"><a href="{{base}}/">Accueil</a> › <a href="{{base}}/articles/">Questions fréquentes</a></nav>
-<h1>${esc(p.title)}</h1><p class="meta">Par Isabelle Cuchet, psychologue à ${cfg.city} · <time datetime="${p.updated || p.date}">${p.updated || p.date}</time></p>${img}${body}
-${rel ? `<aside class="more"><h2>Pour aller plus loin</h2><ul>${rel}</ul></aside>` : ''}
-<aside class="cta-box"><p>Vous vous reconnaissez dans cette question ? Je vous reçois à ${cfg.city}.</p><p><a class="btn" href="{{doctolib}}" rel="noopener">Prendre rendez-vous</a> <a class="btn ghost" href="{{base}}/">Découvrir mon cabinet</a></p></aside></article>`;
+<h1>${esc(p.title)}</h1>${img}${body}
+${rel ? `<aside class="more"><h2>Pour aller plus loin</h2><ul>${rel}</ul></aside>` : ''}</article>`;
   }
   const out = sub(tpl, { css, nav, content: typo(body), title: esc(p.title), description: esc(p.description), canonical: url,
     ogimage: `${cfg.baseUrl}/assets/img/${p.image ? p.image + '-1200' : 'og-image'}.${p.image ? 'webp' : 'jpg'}`,
