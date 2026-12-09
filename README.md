@@ -1,6 +1,6 @@
 # Site d’Isabelle Cuchet – psychologue à La Ciotat
 
-Site statique : https://isabelle-cuchet.github.io/
+Site statique : https://www.isabelle-cuchet.fr/ (adresse GitHub : https://isabelle-cuchet.github.io/)
 Objectif : **référencement Google local et longue traîne** autour de l’EMDR. Lire `AGENTS.md` avant toute modification.
 
 ## Utilisation
@@ -27,8 +27,35 @@ public/                   copié tel quel dans dist/ (images WebP, favicon, robo
 
 1. Dépôt GitHub → *Settings › Pages › Source : GitHub Actions*.
 2. **Avant le nom de domaine** (`https://user.github.io/repo/`) : mettre `"basePath": "/repo"` dans `site.config.json`.
-3. **Avec le nom de domaine** : `"basePath": ""`, `"baseUrl": "https://www.isabelle-cuchet.fr"`, créer `public/CNAME` contenant le domaine, configurer le DNS, cocher *Enforce HTTPS*.
+3. **Avec le nom de domaine** : `"basePath": ""`, `"baseUrl": "https://www.isabelle-cuchet.fr"` (déjà fait), et `public/CNAME` contenant `www.isabelle-cuchet.fr`.
 4. Une fois en ligne : déclarer `sitemap.xml` dans Google Search Console et Bing Webmaster Tools.
+
+### Configurer le nom de domaine (OVH → GitHub Pages)
+
+Le domaine `isabelle-cuchet.fr` est chez OVH. On garde `www.isabelle-cuchet.fr` comme adresse
+principale (c’est elle qui est dans `site.config.json`) ; l’adresse sans `www` redirigera
+automatiquement vers elle.
+
+1. Sur GitHub : *Settings › Pages › Custom domain* → saisir `www.isabelle-cuchet.fr` → **Save**.
+   (Avec une publication par GitHub Actions, GitHub ne crée pas de fichier `CNAME` et ignore
+   celui du dépôt : c’est ce champ qui fait foi. Le fichier `public/CNAME` ne sert que si l’on
+   repasse un jour à une publication depuis une branche.)
+2. Chez OVH : *Espace client › Web Cloud › Noms de domaine › isabelle-cuchet.fr › Zone DNS*.
+   Supprimer les enregistrements existants `A` pour `@` et pour `www` (l’hébergement mutualisé
+   OVH `213.186.33.5`), puis ajouter :
+   - `A` · `@` · `185.199.108.153`
+   - `A` · `@` · `185.199.109.153`
+   - `A` · `@` · `185.199.110.153`
+   - `A` · `@` · `185.199.111.153`
+   - `CNAME` · `www` · `isabelle-cuchet.github.io.`
+3. Attendre la propagation (de quelques minutes à 24 h), puis sur GitHub cocher *Enforce HTTPS*
+   (le certificat peut mettre jusqu’à 24 h à être émis).
+4. Vérifier : `Resolve-DnsName isabelle-cuchet.fr -Type A` et
+   `Resolve-DnsName www.isabelle-cuchet.fr -Type CNAME`.
+5. Dans Google Search Console : ajouter la propriété `https://www.isabelle-cuchet.fr/`, valider
+   (enregistrement TXT chez OVH ou balise HTML), puis soumettre `sitemap.xml`. Faire de même
+   dans Bing Webmaster Tools. L’ancienne adresse `https://isabelle-cuchet.github.io/` redirige
+   automatiquement : ne pas la supprimer de Search Console avant quelques semaines.
 
 ## Ajouter un article
 
