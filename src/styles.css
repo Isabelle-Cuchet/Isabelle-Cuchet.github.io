@@ -20,7 +20,8 @@ nav a.cta{padding:.4rem 1.1rem}nav a.cta:hover,.btn:hover{background:var(--bronz
 .hero-banner{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center}
 .split{display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:2rem;align-items:start;padding-top:3rem;padding-bottom:2rem}
 .split img{border-radius:var(--r);box-shadow:0 0 0 1px var(--line)}.who{font-family:Georgia,serif;color:var(--slate);font-size:1.15rem;line-height:1.5}
-figure{margin:1.5rem 0}figure img{border-radius:var(--r)}
+figure{margin:1.5rem 0}figure img{border-radius:var(--r)}figcaption{font-size:.95rem;color:#51606b;margin-top:.5rem;text-align:center}
+.cabinet{display:grid;grid-template-columns:1fr minmax(0,360px);gap:2rem;align-items:center;margin-top:2.5rem}.cabinet h2{margin-top:0}.cabinet figure{margin:0}.cabinet img{box-shadow:0 0 0 1px var(--line)}
 .cards{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));gap:1rem}
 .cards a{display:block;height:100%;padding:1.1rem;border:1px solid var(--line);border-radius:var(--r);text-decoration:none;background:#fff;text-wrap:pretty;color:var(--ink);font-weight:400}
 .cards a:hover{background:var(--cream)}.cards a:hover,.cards a:hover strong{color:var(--ink);text-decoration:none}.cards span{display:block;font-size:.95rem;margin-top:.4rem;color:var(--ink)}
@@ -29,6 +30,6 @@ figure{margin:1.5rem 0}figure img{border-radius:var(--r)}
 table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{text-align:left;padding:.8rem;border-bottom:1px solid var(--line)}
 .pubs{font-size:.95rem}.pubs li{margin-bottom:.6rem}
 .foot{background:var(--mist);margin-top:3rem;padding:1.2rem 0;font-size:.95rem;text-align:center}.foot p{margin:.2rem 0}.foot i{margin:0 .4rem;font-style:normal}
-@media(max-width:760px){body{font-size:1.0625rem}.hero-banner{object-position:42% center}.split{grid-template-columns:1fr}.split img{max-width:260px}.brand span{display:none}nav{gap:.1rem 1rem}.btn{display:block;text-align:center;margin:.5rem 0}}
+@media(max-width:760px){body{font-size:1.0625rem}.hero-banner{object-position:42% center}.split{grid-template-columns:1fr}.split img{max-width:260px}.cabinet{grid-template-columns:1fr;gap:1rem}.brand span{display:none}nav{gap:.1rem 1rem}.btn{display:block;text-align:center;margin:.5rem 0}}
 @media(min-width:761px){.hero-in{padding-right:clamp(6rem,22vw,26rem)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
